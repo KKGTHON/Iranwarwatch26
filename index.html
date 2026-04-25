@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iran Conflict — Updated Analysis April 22, 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f5f4f0; color: #1a1a18; padding: 1rem; }
+.tab-bar { display: flex; gap: 0; border-bottom: 1px solid #d3d1c7; margin-bottom: 1.5rem; }
+.tab { font-size: 13px; font-weight: 500; padding: 8px 16px; cursor: pointer; color: #888780; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; border-top: none; border-left: none; border-right: none; }
+.tab.active { color: #1a1a18; border-bottom-color: #1a1a18; }
+.panel { display: none; }
+.panel.active { display: block; }
+.sl { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #888780; margin: 1.25rem 0 0.65rem; }
+.sl:first-child { margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1rem; }
+.card { background: #e8e7e3; border-radius: 8px; padding: 0.75rem 1rem; }
+.card-val { font-size: 21px; font-weight: 500; }
+.card-label { font-size: 12px; color: #888780; margin-top: 2px; }
+.card-sub { font-size: 11px; color: #b4b2a9; margin-top: 2px; }
+.up { color: #a32d2d; } .down { color: #3b6d11; } .warn { color: #ba7517; } .info { color: #185fa5; }
+.timeline { border-left: 2px solid #d3d1c7; padding-left: 1.25rem; }
+.ev { margin-bottom: 1rem; position: relative; }
+.ev::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #888780; position: absolute; left: -1.55rem; top: 5px; }
+.ev.hot::before { background: #e24b4a; }
+.ev.warn::before { background: #ba7517; }
+.ev.ok::before { background: #3b6d11; }
+.ev.info::before { background: #185fa5; }
+.ev-date { font-size: 11px; color: #888780; font-weight: 500; }
+.ev-text { font-size: 13px; line-height: 1.5; }
+.sc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.sc { background: #fff; border: 1px solid #d3d1c7; border-radius: 12px; padding: 0.875rem; }
+.sc.top { border-color: #ba7517; border-width: 2px; }
+.sc-prob { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
+.sc-name { font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+.sc-price { font-size: 19px; font-weight: 500; margin-bottom: 4px; }
+.sc-desc { font-size: 11px; color: #5f5e5a; line-height: 1.5; }
+.bar-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #e8e7e3; }
+.bar-row:last-child { border-bottom: none; }
+.bar-label { font-size: 13px; min-width: 170px; }
+.bar-bg { flex: 1; height: 8px; background: #e8e7e3; border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; }
+.bar-val { font-size: 12px; font-weight: 500; min-width: 80px; text-align: right; }
+.actor { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid #e8e7e3; }
+.actor:last-child { border-bottom: none; }
+.badge { min-width: 72px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+.actor-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.actor-desc { font-size: 12px; color: #5f5e5a; line-height: 1.5; }
+.delta { display: inline-block; font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 20px; margin-left: 4px; background: #faeeda; color: #633806; }
+.delta.new { background: #fcebeb; color: #791f1f; }
+.delta.ok { background: #eaf3de; color: #27500a; }
+.note-box { background: #e8e7e3; border-radius: 8px; padding: 0.875rem 1rem; font-size: 13px; color: #5f5e5a; line-height: 1.7; margin-top: 1rem; }
+.risk-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e8e7e3; }
+.risk-row:last-child { border-bottom: none; }
+.risk-label { font-size: 13px; flex: 1; }
+.pill { font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 20px; min-width: 58px; text-align: center; }
+.pill-r { background: #fcebeb; color: #791f1f; }
+.pill-a { background: #faeeda; color: #633806; }
+.pill-g { background: #eaf3de; color: #27500a; }
+.pill-p { background: #eeedfe; color: #3c3489; }
+.risk-change { font-size: 11px; min-width: 130px; text-align: right; color: #888780; }
+.changed { color: #a32d2d; font-weight: 500; }
+.improved { color: #3b6d11; font-weight: 500; }
+.container { background: #fff; border: 1px solid #d3d1c7; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.header { background: #1a1a18; color: #f1efe8; padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1.5rem; }
+.header h1 { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.header p { font-size: 12px; color: #b4b2a9; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Iran conflict — updated analysis</h1>
+  <p>Day 54 · April 22, 2026 · Ceasefire expires tonight</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="sw('timeline')">Timeline update</button>
+  <button class="tab" onclick="sw('energy')">Energy markets</button>
+  <button class="tab" onclick="sw('alliances')">Alliance shifts</button>
+  <button class="tab" onclick="sw('scenarios')">Scenarios</button>
+</div>
+
+<!-- TIMELINE -->
+<div id="p-timeline" class="panel active">
+  <div class="sl">Status snapshot — day 54</div>
+  <div class="cards">
+    <div class="card"><div class="card-val warn">Day 54</div><div class="card-label">Today, April 22</div><div class="card-sub">Ceasefire expires tonight</div></div>
+    <div class="card"><div class="card-val up">$97.91</div><div class="card-label">Brent crude</div><div class="card-sub">↓ from $106 peak</div></div>
+    <div class="card"><div class="card-val warn">16</div><div class="card-label">Ships/day via Hormuz</div><div class="card-sub">vs 20M bbl/day normal</div></div>
+    <div class="card"><div class="card-val info">Islamabad</div><div class="card-label">Talks venue</div><div class="card-sub">Pakistan mediating</div></div>
+  </div>
+  <div class="sl">Event timeline — day 18 to now</div>
+  <div class="timeline">
+    <div class="ev hot"><div class="ev-date">Feb 28 — Day 1</div><div class="ev-text">US-Israel launch strikes. Khamenei assassinated. Iran closes Hormuz.</div></div>
+    <div class="ev hot"><div class="ev-date">Mar 1–18 — Days 1–18</div><div class="ev-text">Active war phase. 2,300+ killed. Oil peaks near $120. Qatar LNG halted. Lebanon war opens. Gulf airspace closed.</div></div>
+    <div class="ev warn"><div class="ev-date">Late Mar — Days 20–35</div><div class="ev-text">Iran retaliates across Gulf. US seizes ships. Brent settles ~$100–106. IEA releases 172M barrels. Talks begin informally through Pakistan.</div></div>
+    <div class="ev ok"><div class="ev-date">Apr 7 — Day 38</div><div class="ev-text">Trump announces 2-week ceasefire after threatening to destroy Iran's "whole civilization." Lebanon-Israel 10-day truce also declared.</div></div>
+    <div class="ev info"><div class="ev-date">Apr 8 — Day 39</div><div class="ev-text">Ceasefire begins. Iran briefly reopens Hormuz — then reverses after US continues blockade. Only 15–16 ships/day transiting. Iran reportedly lost track of mines placed in strait.</div></div>
+    <div class="ev warn"><div class="ev-date">Apr 11 — Day 42</div><div class="ev-text">Round 1 Islamabad talks: Vance, Witkoff, Kushner vs. Araghchi, Ghalibaf. No deal. US imposes full naval blockade on Iran-linked vessels.</div></div>
+    <div class="ev hot"><div class="ev-date">Apr 20 — Day 51</div><div class="ev-text">US Navy seizes Iranian cargo ship. Iran calls it "piracy." Threatens to boycott Round 2. Oil spikes back above $95.</div></div>
+    <div class="ev warn"><div class="ev-date">Apr 21–22 — Today</div><div class="ev-text">Ceasefire expires tonight. Iran says "no plan for Round 2." Trump extends truce citing "seriously fractured" Iranian leadership — but blockade stays. Brent: $97.91. WTI: $88.82.</div></div>
+  </div>
+</div>
+
+<!-- ENERGY -->
+<div id="p-energy" class="panel">
+  <div class="sl">Price snapshot — April 22, 2026</div>
+  <div class="cards">
+    <div class="card"><div class="card-val warn">$97.91</div><div class="card-label">Brent crude</div><div class="card-sub">Down from $106 March peak</div></div>
+    <div class="card"><div class="card-val warn">$88.82</div><div class="card-label">WTI crude</div><div class="card-sub">Eased on ceasefire</div></div>
+    <div class="card"><div class="card-val up">–13M bpd</div><div class="card-label">Gulf supply loss</div><div class="card-sub">vs pre-war levels</div></div>
+    <div class="card"><div class="card-val down">$80–90</div><div class="card-label">Floor after deal</div><div class="card-sub">Not back to pre-war $70</div></div>
+  </div>
+  <div class="sl">Supply disruption status</div>
+  <div class="container">
+    <div class="bar-row"><div class="bar-label">Hormuz tanker traffic</div><div class="bar-bg"><div class="bar-fill" style="width:93%; background:#e24b4a;"></div></div><div class="bar-val up">~16 ships/day</div></div>
+    <div class="bar-row"><div class="bar-label">Qatar LNG (partial)</div><div class="bar-bg"><div class="bar-fill" style="width:45%; background:#ba7517;"></div></div><div class="bar-val warn">Partial restart</div></div>
+    <div class="bar-row"><div class="bar-label">Gulf state production</div><div class="bar-bg"><div class="bar-fill" style="width:85%; background:#e24b4a;"></div></div><div class="bar-val up">–13M bpd vs pre-war</div></div>
+    <div class="bar-row"><div class="bar-label">S. America supply response</div><div class="bar-bg"><div class="bar-fill" style="width:28%; background:#3b6d11;"></div></div><div class="bar-val down">+2.1M bpd potential</div></div>
+    <div class="bar-row"><div class="bar-label">IEA reserves released</div><div class="bar-bg"><div class="bar-fill" style="width:40%; background:#888780;"></div></div><div class="bar-val">172M bbl used</div></div>
+  </div>
+  <div class="sl">Revised oil price scenarios</div>
+  <div class="sc-grid">
+    <div class="sc"><div class="sc-prob" style="background:#eaf3de; color:#27500a;">25% — deal struck</div><div class="sc-name">Quick resolution</div><div class="sc-price down">$80–85/bbl</div><div class="sc-desc">Hormuz reopens. Brent drops $10–20 on relief. Stays elevated due to infrastructure damage — no return to pre-war $70.</div></div>
+    <div class="sc top"><div class="sc-prob" style="background:#faeeda; color:#633806;">45% — most likely</div><div class="sc-name">Extended stalemate</div><div class="sc-price warn">$95–110/bbl</div><div class="sc-desc">Ceasefire keeps extending. Talks drag. Hormuz stays at 10–20% capacity. South American supply slowly ramps. European recession risk rises.</div></div>
+    <div class="sc"><div class="sc-prob" style="background:#fcebeb; color:#791f1f;">22% — war resumes</div><div class="sc-name">Hostilities restart</div><div class="sc-price up">$120–150/bbl</div><div class="sc-desc">Trump orders strikes on Iranian power plants and bridges. Iran fires new-generation missiles. Hormuz fully closed. Global recession becomes base case.</div></div>
+    <div class="sc"><div class="sc-prob" style="background:#eeedfe; color:#3c3489;">8% — regime falls</div><div class="sc-name">Iranian collapse</div><div class="sc-price up">$130+ then crash</div><div class="sc-desc">Internal divisions produce power vacuum. Short-term energy chaos then new government reopens flows. Iran's 440kg enriched uranium: critical proliferation risk.</div></div>
+  </div>
+  <div class="note-box">Rystad Energy: Even if Hormuz reopens, infrastructure damage anchors Brent at $80–90 — not a return to pre-war $70. South America is now the world's most consequential new supply source. Prediction markets put WTI hitting $160 at ~22–26% probability.</div>
+</div>
+
+<!-- ALLIANCES -->
+<div id="p-alliances" class="panel">
+  <div class="sl">Alliance map — updated April 22</div>
+  <div class="container">
+    <div class="actor">
+      <div class="badge" style="background:#fcebeb; color:#791f1f;">US+Israel</div>
+      <div><div class="actor-name">War + blockade + extended ceasefire <span class="delta">updated</span></div><div class="actor-desc">Trump extended ceasefire citing "fractured" Iranian leadership — not a concession, a tactical pause. Naval blockade on Iran-linked ships stays. Vance sent to Islamabad; Iran didn't show. Trump: "lots of bombs" if no deal. Only 27% domestic approval for war heading into midterms.</div></div>
+    </div>
+    <div class="actor">
+      <div class="badge" style="background:#eaf3de; color:#27500a;">Pakistan</div>
+      <div><div class="actor-name">New key mediator <span class="delta new">new role</span></div><div class="actor-desc">Pakistan brokered the April 8 ceasefire. Hosted Round 1 Islamabad talks. Air Force escorted Iranian delegation with AWACS and F-16 cover. Seeking a 45-day MOU extension window. A major geopolitical rise for Islamabad as US-China bridge.</div></div>
+    </div>
+    <div class="actor">
+      <div class="badge" style="background:#faeeda; color:#633806;">Russia</div>
+      <div><div class="actor-name">Intel support + oil windfall <span class="delta">ongoing</span></div><div class="actor-desc">Sharing battlefield intelligence with Iran (denied by Putin). Building Iran–Russia north-south trade corridor to bypass Western sanctions. Russian stocks up; oil revenues surging. US sanctions waivers on Russian oil exports — a strategic gift. Called for ceasefire extension.</div></div>
+    </div>
+    <div class="actor">
+      <div class="badge" style="background:#faeeda; color:#633806;">China</div>
+      <div><div class="actor-name">Shifting to peacemaker role <span class="delta">shifting</span></div><div class="actor-desc">Co-authored China-Pakistan peace plan. Iran FM confirms "military cooperation" from Beijing. 104 days of oil reserves = buffer to wait. Increasingly positions itself as post-war deal architect and long-term winner regardless of outcome. Maintains Gulf state ties simultaneously.</div></div>
+    </div>
+    <div class="actor">
+      <div class="badge" style="background:#eeedfe; color:#3c3489;">Iran</div>
+      <div><div class="actor-name">Defiant, internally fractured <span class="delta">updated</span></div><div class="actor-desc">New supreme leader Mojtaba Khamenei (reportedly wounded). Trump himself cites "seriously fractured" leadership as reason for extension. Demands: frozen asset release + war reparations + end to blockade before talks. Threatens "new cards on the battlefield." Hormuz is primary leverage.</div></div>
+    </div>
+    <div class="actor">
+      <div class="badge" style="background:#e6f1fb; color:#0c447c;">EU + Europe</div>
+      <div><div class="actor-name">Economic pain deepening <span class="delta new">worsening</span></div><div class="actor-desc">Macron criticised both blockades as "a mistake on both sides." Germany: VW cutting 50,000 jobs, Rheinmetall arms orders surging. ECB facing rate hike under inflationary pressure. Poland scaling back rate-cut expectations. No military involvement planned.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCENARIOS -->
+<div id="p-scenarios" class="panel">
+  <div class="sl">Four paths — ceasefire expires tonight</div>
+  <div class="sc-grid" style="margin-bottom: 1rem;">
+    <div class="sc" style="border-color:#3b6d11;"><div class="sc-prob" style="background:#eaf3de; color:#27500a;">Path A — 25%</div><div class="sc-name">Deal within days</div><div class="sc-price down">$80–85/bbl</div><div class="sc-desc">Iran attends Round 2. MOU signed — 45-day window. Hormuz partially reopens. Nuclear enrichment freeze (not dismantlement) agreed as interim. Prices drop $10–20 on relief but stay elevated.</div></div>
+    <div class="sc top"><div class="sc-prob" style="background:#faeeda; color:#633806;">Path B — 45% most likely</div><div class="sc-name">Stalemate extends</div><div class="sc-price warn">$95–110/bbl</div><div class="sc-desc">Ceasefire keeps rolling. Iran leadership divisions prevent unified position. US blockade stays. Hormuz at 10–20% capacity. South America ramps supply. Europe recession risk rises month by month.</div></div>
+    <div class="sc" style="border-color:#e24b4a;"><div class="sc-prob" style="background:#fcebeb; color:#791f1f;">Path C — 22%</div><div class="sc-name">War resumes</div><div class="sc-price up">$120–150/bbl</div><div class="sc-desc">Talks collapse. US strikes power plants and bridges. Iran fires untested new-generation missiles. Hormuz fully sealed. US ground troops debated. Europe declares energy emergency. Global recession base case.</div></div>
+    <div class="sc"><div class="sc-prob" style="background:#eeedfe; color:#3c3489;">Path D — 8%</div><div class="sc-name">Regime collapse</div><div class="sc-price up">$130+ then crash</div><div class="sc-desc">Iran's internal fractures produce power vacuum or civil war. Short-term chaos, then new government reopens Iran to global trade. 440kg enriched uranium becomes the world's most dangerous loose asset.</div></div>
+  </div>
+  <div class="sl">Risk dashboard — what changed since day 18</div>
+  <div class="container">
+    <div class="risk-row"><div class="risk-label">Hormuz reopening</div><div class="pill pill-r">Critical</div><div class="risk-change changed">↑ Worse — 16 ships/day only</div></div>
+    <div class="risk-row"><div class="risk-label">Diplomatic breakthrough</div><div class="pill pill-a">Fragile</div><div class="risk-change changed">↑ Worse — Iran boycotted Round 2</div></div>
+    <div class="risk-row"><div class="risk-label">Oil price stability</div><div class="pill pill-a">Elevated</div><div class="risk-change">$88–100 volatile range</div></div>
+    <div class="risk-row"><div class="risk-label">Lebanon war</div><div class="pill pill-a">High</div><div class="risk-change changed">2,454 killed — escalating</div></div>
+    <div class="risk-row"><div class="risk-label">Eurozone inflation</div><div class="pill pill-a">High</div><div class="risk-change changed">↑ Worse — ECB rate hike likely</div></div>
+    <div class="risk-row"><div class="risk-label">Iran regime stability</div><div class="pill pill-p">Unknown</div><div class="risk-change changed">Leadership "seriously fractured"</div></div>
+    <div class="risk-row"><div class="risk-label">Nuclear material (440kg U)</div><div class="pill pill-r">Critical</div><div class="risk-change">Whereabouts unconfirmed</div></div>
+    <div class="risk-row"><div class="risk-label">US domestic politics</div><div class="pill pill-a">Moderate</div><div class="risk-change changed">27% approval — midterm risk</div></div>
+    <div class="risk-row"><div class="risk-label">Russia energy windfall</div><div class="pill pill-g">Benefiting</div><div class="risk-change improved">↑ US sanctions waiver added</div></div>
+    <div class="risk-row"><div class="risk-label">South America supply</div><div class="pill pill-g">Emerging</div><div class="risk-change improved">New: +2.1M bpd potential</div></div>
+    <div class="risk-row"><div class="risk-label">Pakistan geopolitical role</div><div class="pill pill-g">Rising</div><div class="risk-change improved">New: Key mediator status</div></div>
+  </div>
+</div>
+
+<script>
+function sw(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('p-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
